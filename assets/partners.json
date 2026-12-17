@@ -1,0 +1,6 @@
+{
+  "_read_me": "Sign-up links shown in Money Bot's setup as 'No account? Open one'. If you ever swap in an affiliate/partner link, set affiliate to true and fill in disclosure (e.g. 'Money Bot may earn a commission if you open an account through this link') and risk_warning with the exact wording the broker's partner programme requires. Both are then shown next to the link.",
+  "etoro":  {"signup_url": "https://www.etoro.com/", "affiliate": false, "disclosure": "", "risk_warning": ""},
+  "alpaca": {"signup_url": "https://alpaca.markets/", "affiliate": false, "disclosure": "", "risk_warning": ""},
+  "ibkr":   {"signup_url": "https://www.interactivebrokers.co.uk/", "affiliate": false, "disclosure": "", "risk_warning": ""}
+}

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money Bot: setup guide</title>
+<style>
+:root{--bg:#070b14;--card:#0f1729;--line:rgba(148,163,184,.18);--text:#e8eefc;--muted:#a3afc9;--dim:#6b7796;--accent:#5ad1ff;--up:#2ee6a6;--gold:#ffc65c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 "Inter","Segoe UI",system-ui,-apple-system,sans-serif}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;max-width:1080px;margin:0 auto;padding:24px 20px 60px}
+nav{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;font-size:13.5px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+nav ul{list-style:none;margin:0;padding:0} nav ul ul{display:none}
+nav li{margin:4px 0} nav a{color:var(--muted);text-decoration:none} nav a:hover{color:var(--text)}
+nav .brand{font-weight:800;color:var(--text);margin-bottom:8px;display:block}
+h1{font-size:30px;margin:0 0 4px;letter-spacing:-.01em} h1+p em{color:var(--dim);font-style:normal}
+h2{font-size:21px;margin:34px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:22px 0 6px;color:var(--accent)}
+a{color:var(--accent)} strong{color:#fff}
+code{font-family:"Cascadia Mono",Consolas,monospace;font-size:13px;background:rgba(148,163,184,.14);padding:1px 6px;border-radius:6px}
+blockquote{margin:16px 0;padding:12px 16px;border-left:3px solid var(--gold);background:rgba(255,198,92,.08);border-radius:0 12px 12px 0;color:var(--text)}
+blockquote p{margin:0}
+hr{display:none} li{margin:4px 0} ol,ul{padding-left:22px}
+@media (max-width:760px){.wrap{grid-template-columns:1fr} nav{position:static;max-height:none}}
+</style></head><body><div class="wrap">
+<nav><span class="brand">Money Bot guide</span><div class="toc">
+<ul>
+<li><a href="#1-what-you-need">1. What you need</a></li>
+<li><a href="#2-install-money-bot">2. Install Money Bot</a></li>
+<li><a href="#3-get-a-demo-key-from-your-platform">3. Get a Demo key from your platform</a></li>
+<li><a href="#4-the-setup-wizard">4. The setup wizard</a></li>
+<li><a href="#5-reading-the-dashboard">5. Reading the dashboard</a></li>
+<li><a href="#6-pause-resume-and-quit">6. Pause, resume and quit</a></li>
+<li><a href="#7-watch-from-your-phone-optional">7. Watch from your phone (optional)</a></li>
+<li><a href="#8-the-loss-cutting-rules">8. The loss-cutting rules</a></li>
+<li><a href="#9-try-ideas-safely-results">9. Try ideas safely (Results)</a></li>
+<li><a href="#10-going-real-money-please-dont-rush">10. Going real money (please don't rush)</a></li>
+<li><a href="#11-troubleshooting">11. Troubleshooting</a></li>
+<li><a href="#12-advanced">12. Advanced</a></li>
+<li><a href="#13-words-youll-see">13. Words you'll see</a></li>
+<li><a href="#14-privacy">14. Privacy</a></li>
+</ul>
+</div>
+</nav>
+<main><h1 id="money-bot-setup-guide">Money Bot: setup guide</h1>
+<p><em>A Taking Time Back Project · version 1.0</em></p>
+<p>Money Bot is a small Windows app that trades shares for you, automatically, in small amounts, and shows you every decision it makes. It's built for <strong>curious beginners</strong> who want to see what an automated trading bot actually does, honestly.</p>
+<blockquote>
+<p><strong>Please read this first.</strong> Money Bot is an experiment, not a money machine and not financial advice. Most automated strategies lose money once costs are included, and this one often does too. Start in <strong>Demo</strong> (pretend money), and only ever use real money you can afford to lose completely.</p>
+</blockquote>
+<hr />
+<h2 id="1-what-you-need">1. What you need</h2>
+<ul>
+<li>A <strong>Windows 10 or 11 PC</strong> that stays on while you want it to trade. The bot only works while the PC is awake and Money Bot is running.</li>
+<li>An account with <strong>eToro</strong> (easiest), <strong>Alpaca</strong> or <strong>Interactive Brokers (IBKR)</strong>. You can start with a free Demo or Paper account: no money needed.</li>
+<li>About <strong>15 minutes</strong>.</li>
+<li><em>Optional:</em> a phone, plus the free <strong>Tailscale</strong> app, to check in from anywhere.</li>
+</ul>
+<hr />
+<h2 id="2-install-money-bot">2. Install Money Bot</h2>
+<ol>
+<li>Download <strong>MoneyBot_Setup_1.0.0.exe</strong>.</li>
+<li>Double-click it. If Windows shows <strong>"Windows protected your PC"</strong>, click <strong>More info → Run anyway</strong>. This appears because the app is new and doesn't have a paid publisher certificate yet.</li>
+<li>Read and accept the disclaimer, choose whether you want a desktop shortcut, and press <strong>Install</strong>.</li>
+<li>Money Bot opens in its own window, and a small <strong>robot icon</strong> appears by the clock (in the system tray).</li>
+<li>If Windows Firewall asks about Money Bot, tick <strong>Private networks</strong> only and press <strong>Allow</strong>. This is only needed if you want to watch from your phone.</li>
+</ol>
+<p>You don't need to install Python or anything else.</p>
+<hr />
+<h2 id="3-get-a-demo-key-from-your-platform">3. Get a Demo key from your platform</h2>
+<p>Money Bot talks to your trading platform using an <strong>API key</strong>: a password made just for apps. Make one for <strong>Demo</strong> first.</p>
+<h3 id="etoro">eToro</h3>
+<ol>
+<li>Log in at <strong>etoro.com</strong> in a web browser on your PC. Use a full-width window: the option is hidden on narrow screens.</li>
+<li>Go to <strong>Settings → Trading → API Key Management → Create New Key</strong>.</li>
+<li>Choose <strong>Demo</strong>, and tick <strong>Trading (read and write)</strong> and <strong>Market Data (read)</strong>.</li>
+<li>Copy the <strong>Public API Key</strong>, and the <strong>Private (User) Key</strong> shown next to it.</li>
+</ol>
+<p>The private key is shown <strong>only once</strong>, so paste it into Money Bot straight away (next step), or keep it somewhere safe.</p>
+<h3 id="alpaca">Alpaca</h3>
+<ol>
+<li>Log in at <strong>alpaca.markets</strong> and switch to your <strong>Paper</strong> account (top left).</li>
+<li>On the home page, under <strong>API Keys</strong>, press <strong>Generate New Keys</strong>.</li>
+<li>Copy the <strong>Key ID</strong> and the <strong>Secret Key</strong>. The secret is shown once.</li>
+</ol>
+<h3 id="interactive-brokers-ibkr">Interactive Brokers (IBKR)</h3>
+<p>IBKR doesn't use keys. Instead, you run IBKR's small <em>Client Portal Gateway</em> program and log in through your browser. It's the most fiddly option, so start with eToro or Alpaca if you can. The steps are in <strong>section 12</strong>.</p>
+<hr />
+<h2 id="4-the-setup-wizard">4. The setup wizard</h2>
+<p>The first time Money Bot opens, a short wizard appears.</p>
+<ol>
+<li><strong>Welcome.</strong> Read it, tick the box to say you understand it's an experiment, and press <strong>Let's set it up</strong>.</li>
+<li><strong>Platforms.</strong>
+   - Switch on your platform and leave the mode on <strong>Demo</strong> (or <strong>Paper</strong>).
+   - Set the <strong>pot</strong>: how many dollars the bot may use on that platform. Each platform has its own separate pot.
+   - Paste your keys and press <strong>Test connection</strong>. You want a green ✓. Test connection only reads your account; it never trades.</li>
+<li><strong>How careful should it be?</strong>
+   - <strong>Cautious:</strong> the pickiest; trades least. Start here.
+   - <strong>Balanced:</strong> trades more often.
+   - <strong>Bold:</strong> trades the most, and takes the most risk.
+   - <strong>Allow shorts:</strong> lets the bot bet on falls as well as rises. Leave it off to begin with.
+   - <strong>Loss-cutting rules:</strong> leave them all on (see section 8).
+   - <strong>News radar:</strong> reads headlines and nudges decisions a little. Leave it on.</li>
+<li><strong>Ready.</strong> Press <strong>Finish</strong>. Money Bot starts watching the market within a minute.</li>
+</ol>
+<p>You can change all of this later with the <strong>⚙</strong> button.</p>
+<p><strong>Your keys are safe:</strong> they're stored in <strong>Windows Credential Manager</strong>, the same place Windows keeps its own passwords, never in a plain text file. Money Bot only sends them to your trading platform.</p>
+<hr />
+<h2 id="5-reading-the-dashboard">5. Reading the dashboard</h2>
+<p>Everything fits on one screen.</p>
+<ul>
+<li><strong>Watchlist (top left).</strong> About 40 large US shares, each tile shaded green or red by how much it has moved. Tiles with a <strong>solid outline</strong> are trades the bot is in; <strong>dashed</strong> ones are close to a trade. The <strong>robot</strong> in the middle tells you what it's doing. Tap it for an update.</li>
+<li><strong>Pot &amp; results (top right).</strong></li>
+<li>Your pot, in dollars and pounds.</li>
+<li>Money <strong>locked away</strong>: once a pot grows past £100, half of each new high is set aside and never traded.</li>
+<li><strong>Every</strong> finished trade as a green (won) or red (lost) square. Nothing is hidden.</li>
+<li><strong>Pot today.</strong> A line chart, with a dot wherever a trade closed.</li>
+<li><strong>Holding now / Next up.</strong> Open trades, with where the stop-loss and target sit, and the best setups waiting.</li>
+<li><strong>Market mood.</strong> Whether the market is broadly rising, plus the loss-cutting rules' status: weather, earnings and so on.</li>
+<li><strong>News radar.</strong> Recent headlines and how they've been read.</li>
+<li><strong>Bot feed</strong> and the <strong>terminal.</strong> Every order, buy and sell, as it happens.</li>
+<li>The line under the watchlist always says <strong>why</strong> the bot is or isn't trading right now.</li>
+</ul>
+<p><strong>Quiet is normal.</strong> On Cautious, many hours pass with no trades. It also sits out:
+- the first hour after the US market opens (14:30 UK time)
+- choppy markets
+- shares with risky news</p>
+<hr />
+<h2 id="6-pause-resume-and-quit">6. Pause, resume and quit</h2>
+<ul>
+<li><strong>Pause</strong> (top right): no new trades. Open trades keep their stop-loss and take-profit, and the bot keeps watching them. You can also tick <strong>close every open trade now</strong>. Pause stays on even after a restart.</li>
+<li><strong>Resume:</strong> starts looking for trades again.</li>
+<li><strong>Closing the window</strong> doesn't stop Money Bot: it keeps running by the clock. To stop it completely, <strong>right-click the robot by the clock → Quit</strong>.</li>
+<li>When Money Bot is stopped, any open trades stay on your platform with their stop-loss and take-profit, but the bot isn't watching them.</li>
+</ul>
+<hr />
+<h2 id="7-watch-from-your-phone-optional">7. Watch from your phone (optional)</h2>
+<p>Your phone connects to Money Bot on your PC through <strong>Tailscale</strong>. Tailscale is a free private network between your own devices, so nothing is opened up to the internet.</p>
+<ol>
+<li>Install <strong>Tailscale</strong> (tailscale.com/download) on the <strong>PC</strong> and on your <strong>phone</strong>, and sign in to both with the <strong>same account</strong>.</li>
+<li>Make sure Tailscale is switched <strong>on</strong>, on the phone.</li>
+<li>In Money Bot press <strong>📱 Phone</strong>. A QR code appears.</li>
+<li>Scan it with the phone's camera. Money Bot opens in the phone's browser, and the phone is now <strong>paired</strong>: it can watch, <strong>Pause</strong> and <strong>Resume</strong>. Settings and keys can only be changed on the PC itself.</li>
+<li>For an app icon:
+   - <strong>Android Chrome:</strong> tap <strong>⋮ → Add to Home screen</strong>.
+   - <strong>iPhone Safari:</strong> tap <strong>Share → Add to Home Screen</strong>.</li>
+</ol>
+<p>The QR code contains a private pairing code, so only scan it with your own devices. To unpair everything, press <strong>📱 Phone → Reset pairing</strong> on the PC.</p>
+<p>A device that hasn't been paired can still watch, and shows <strong>🔒 View only</strong>.</p>
+<hr />
+<h2 id="8-the-loss-cutting-rules">8. The loss-cutting rules</h2>
+<p>Each rule can be switched off in <strong>⚙ Settings</strong>, but we suggest leaving them on.</p>
+<ul>
+<li><strong>Worth-it check:</strong> skips trades where the likely gain can't comfortably beat the trading costs (the spread, plus eToro's CFD fee for shorts and for trades outside US hours).</li>
+<li><strong>Smarter exits:</strong></li>
+<li>Targets are set closer.</li>
+<li>Once a trade has been up by a little, it isn't allowed to turn into a loss.</li>
+<li>It gets out of trades that go nowhere for 45 minutes.</li>
+<li><strong>Market weather:</strong> no new trades while the market is choppy (moving a lot, going nowhere).</li>
+<li><strong>Earnings days:</strong> no new trades in a share on the day it reports its results.</li>
+<li><strong>Learn from the journal:</strong> after 150 finished trades, gently nudges decisions using how similar past trades went.</li>
+<li><strong>Daily brief file (advanced, off at first):</strong> see section 12.</li>
+</ul>
+<p>These rules aim to <strong>cut losses</strong>. They can't make a strategy profitable.</p>
+<hr />
+<h2 id="9-try-ideas-safely-results">9. Try ideas safely (Results)</h2>
+<p>Press <strong>📊 Results</strong>:</p>
+<ul>
+<li><strong>Backtest current settings:</strong> replays the last 90 days of prices through your current rules. It takes a few minutes the first time.</li>
+<li><strong>Compare stances:</strong> every stance, with and without shorts and the loss-cutting rules, judged on two separate periods. Only trust a setting that does well in <strong>both</strong>.</li>
+<li><strong>Analyse my journal:</strong> groups your finished trades (by time of day, confidence, news and so on) to show what actually made or lost money. Under about 30 trades, treat it as a hint, not a finding.</li>
+</ul>
+<p>Past prices don't predict future ones. A good backtest is a reason to try something in Demo, not proof it works.</p>
+<hr />
+<h2 id="10-going-real-money-please-dont-rush">10. Going real money (please don't rush)</h2>
+<p>We suggest at least <strong>a week in Demo</strong> first, watching what the bot does and why.</p>
+<p>When you're ready:</p>
+<ol>
+<li>On eToro, make a <strong>new key</strong> for <strong>Real</strong> (Demo and Real keys are different).</li>
+<li>In <strong>⚙ Settings</strong>, switch the platform's mode to <strong>Real money</strong>. Set a <strong>small pot</strong>, paste the Real keys and press <strong>Test connection</strong>.</li>
+<li>Press <strong>Save</strong>. Money Bot asks you to tick three boxes and type <strong>REAL MONEY</strong>.</li>
+<li>A red <strong>REAL MONEY</strong> badge appears at the top of the dashboard.</li>
+</ol>
+<p>Things to know:</p>
+<ul>
+<li><strong>eToro and CFDs:</strong> trades outside US market hours, and all shorts, are <strong>CFDs</strong>. These cost more, and they carry extra risk. Check eToro's fee page.</li>
+<li><strong>eToro minimum:</strong> trades must be at least $10, so a pot under about $40 can only hold a few trades at once.</li>
+<li><strong>Safety nets (always on):</strong></li>
+<li>a daily loss limit</li>
+<li>no new trades if the pot falls below half its starting value</li>
+<li>banking of gains once the pot passes £100</li>
+</ul>
+<hr />
+<h2 id="11-troubleshooting">11. Troubleshooting</h2>
+<ul>
+<li><strong>Test connection fails.</strong> Check you copied <strong>both</strong> keys in full, and that the key type matches the mode: Demo key with Demo, Real key with Real. On eToro, check the key has Trading and Market Data permissions.</li>
+<li><strong>No trades for hours.</strong> Usually normal. Read the line under the watchlist: it says why (first hour after the open, choppy market, not enough spare cash, Cautious being picky).</li>
+<li><strong>The phone can't load it.</strong> Check:</li>
+<li>Tailscale is on, on <strong>both</strong> devices</li>
+<li>the PC is awake</li>
+<li>Money Bot is running</li>
+<li>Windows Firewall allows Money Bot on Private networks (Start → <em>Allow an app through Windows Firewall</em>)</li>
+<li><strong>The window doesn't open, or the dashboard opens in your browser instead.</strong> The app window needs <strong>Microsoft Edge WebView2</strong>, which is built into Windows 11 and most Windows 10 PCs. If it's missing, Money Bot uses your browser automatically. You can install WebView2 from Microsoft for the proper window.</li>
+<li><strong>"Money Bot is already running".</strong> Opening it again just brings the existing window forward.</li>
+<li><strong>Something else.</strong> Press <strong>? → Copy diagnostics for support</strong> and paste the report into your message. It never includes your keys or pairing code.</li>
+</ul>
+<p><strong>Where your data lives:</strong> <code>%APPDATA%\MoneyBot</code> (paste that into File Explorer's address bar). It holds:
+- your settings
+- the trade journal
+- logs
+- the price cache</p>
+<p>Uninstalling keeps this folder, so reinstalling remembers everything. To start completely fresh, delete the folder. Your keys stay in Credential Manager until you remove them in Settings.</p>
+<hr />
+<h2 id="12-advanced">12. Advanced</h2>
+<h3 id="interactive-brokers-ibkr_1">Interactive Brokers (IBKR)</h3>
+<ol>
+<li>Install Java (java.com) if you don't have it.</li>
+<li>Download IBKR's <strong>Client Portal Gateway</strong> and unzip it, e.g. to <code>C:\IBKR</code>.</li>
+<li>In that folder, run <code>bin\run.bat root\conf.yaml</code>.</li>
+<li>Visit <strong>https://localhost:5001</strong> in your browser. Accept the security warning (it's your own PC) and log in with your <strong>paper</strong> username first.</li>
+<li>In Money Bot, switch on IBKR (mode <strong>Paper</strong>) and press <strong>Test connection</strong>.</li>
+</ol>
+<p>The gateway logs you out about once a day; just log in again in the browser.</p>
+<h3 id="daily-brief-file">Daily brief file</h3>
+<p>If a file called <code>daily_brief.json</code>, for today's US trading day, is put in the Money Bot data folder or the app's folder, Money Bot reads it. It can:
+- mark shares to <strong>avoid today</strong>
+- list market events (such as US inflation figures) to <strong>sit out</strong>
+- add a view of each share to the News radar</p>
+<p>It never opens or closes trades. It's <strong>off</strong> until you switch it on in <strong>⚙ Settings</strong>. How to write the file (by hand, with a script, or with a scheduled AI assistant) is in <code>docs/DAILY_BRIEF.md</code>.</p>
+<h3 id="command-line">Command line</h3>
+<p>From the install folder:
+- <code>MoneyBot.exe --browser</code> uses your web browser instead of the app window.
+- <code>MoneyBot.exe backtest</code>, <code>compare</code> and <code>analyse</code> run research without opening the app.</p>
+<hr />
+<h2 id="13-words-youll-see">13. Words you'll see</h2>
+<ul>
+<li><strong>Demo / Paper:</strong> pretend money. Everything works the same, but nothing real is at risk.</li>
+<li><strong>Pot:</strong> the dollars the bot may use on a platform.</li>
+<li><strong>Dip:</strong> a short fall in a share that's been rising. Money Bot buys these.</li>
+<li><strong>Stance:</strong> how picky the bot is (Cautious, Balanced or Bold).</li>
+<li><strong>Stop-loss:</strong> an automatic sell if a trade falls too far.</li>
+<li><strong>Take-profit (target):</strong> an automatic sell once a trade has gained enough.</li>
+<li><strong>Short:</strong> a bet that a share will fall.</li>
+<li><strong>CFD:</strong> a contract that tracks a share's price without owning it. It costs more, and carries extra risk.</li>
+<li><strong>Spread:</strong> the small gap between the buy and sell price, which every trade pays.</li>
+<li><strong>Confidence:</strong> Money Bot's 0–100 score for a setup. It only trades above the stance's minimum.</li>
+</ul>
+<hr />
+<h2 id="14-privacy">14. Privacy</h2>
+<ul>
+<li>Money Bot has <strong>no account and no tracking</strong>, and collects nothing about you.</li>
+<li>Everything stays on your PC.</li>
+<li>It only connects to:</li>
+<li>the trading platforms you switch on</li>
+<li>public news and earnings-calendar sources</li>
+<li>optionally, the Anthropic AI service, if you add your own key for reading headlines</li>
+<li>Your phone connects directly to your PC through your own Tailscale network.</li>
+</ul>
+<p><em>Money Bot is provided as is, without warranty. It is not financial advice, and you use it at your own risk.</em></p></main></div></body></html>

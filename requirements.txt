@@ -1,0 +1,10 @@
+# Money Bot needs Python 3.10 or newer.
+# Install everything with:   py -m pip install -r requirements.txt
+requests>=2.31
+tzdata>=2024.1        # time zones on Windows (New York / London)
+keyring>=24.0         # keeps API keys in Windows Credential Manager
+qrcode>=7.4           # the phone QR code
+pystray>=0.19         # the system tray icon
+pillow>=10.0          # tray icon image + icon generator
+pywebview>=5.0        # the Money Bot app window (uses Edge WebView2, built into Windows)
+pyinstaller>=6.0      # only needed to build the .exe

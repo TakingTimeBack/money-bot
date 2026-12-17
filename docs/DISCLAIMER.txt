@@ -1,0 +1,33 @@
+MONEY BOT - PLEASE READ BEFORE INSTALLING
+A Taking Time Back Project
+
+Money Bot is an experiment in automated share trading, made for curious
+beginners who want to see what a trading bot actually does.
+
+By installing and using Money Bot you agree that:
+
+1. It is not financial advice. Nothing Money Bot shows or does is a
+   recommendation to buy, sell or hold anything.
+
+2. Trading can lose money. Automated trading often loses money once costs
+   are included, and Money Bot often does too. You could lose all of the
+   money you let it use. Only use money you can afford to lose completely.
+
+3. Past results don't predict future ones. That includes backtests
+   (tests on past prices) and anything shown in the app or by its makers.
+
+4. Some trades are CFDs. On eToro, shorts and trades outside US market
+   hours are contracts for difference (CFDs), which cost more and carry
+   extra risk.
+
+5. You are responsible for your accounts. Money Bot acts on your platform
+   account using keys you provide. Check your platform's fees and terms.
+   Watch what it does, and pause or stop it whenever you like.
+
+6. It is provided "as is", without warranty of any kind. Software, data
+   feeds, brokers, internet connections and computers can fail. To the
+   fullest extent the law allows, the makers of Money Bot are not liable
+   for any losses arising from its use.
+
+Start in Demo / Paper mode (pretend money). Real money needs extra
+confirmation inside the app.

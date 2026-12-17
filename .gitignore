@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build output
+build/
+dist/
+Output/
+
+# Your own data and keys: never commit these
+config.json
+*.key
+etoro_keys*.txt
+.env
+daily_brief.json
+bot_state.json
+bot_log.csv
+trade_journal.csv
+backtest_journal.csv
+price_cache.json
+news_cache.json
+earnings_cache.json
+desk_pairing.json
+window/
+
+# Optional personal logo
+assets/ttb_logo.*
